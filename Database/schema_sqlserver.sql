@@ -1,6 +1,4 @@
--- ============================================================================
--- SCRIPT T-SQL PARA MICROSOFT SQL SERVER
--- ============================================================================
+
 IF DB_ID('BachilleratoCuitlahuacDB') IS NULL
 BEGIN
     CREATE DATABASE BachilleratoCuitlahuacDB;
