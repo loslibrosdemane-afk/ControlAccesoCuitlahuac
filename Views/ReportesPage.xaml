@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ControlAccesoCuitlahuac.Models"
+             xmlns:vm="clr-namespace:ControlAccesoCuitlahuac.ViewModels"
+             x:Class="ControlAccesoCuitlahuac.Views.ReportesPage"
+             x:DataType="vm:ReportesViewModel"
+             Title="Reportes SQL con JOIN">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
+
+            <Label Text="1. Resumen por Departamento (LEFT JOIN)" FontAttributes="Bold" FontSize="16" TextColor="#0D47A1"/>
+            <CollectionView ItemsSource="{Binding ResumenDepartamentosJoin}" HeightRequest="180">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ResumenDepartamentoJoinDto">
+                        <Border Margin="0,3" Padding="8" Stroke="#90CAF9" StrokeThickness="1" StrokeShape="RoundRectangle 6">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Departamento}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Edificio, StringFormat='Ubicación: {0}'}" FontSize="12"/>
+                                <Label Text="{Binding TotalEntradasHoy, StringFormat='Total Accesos Registrados: {0}'}" TextColor="#1B5E20" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="2. Bitácora Completa de Entradas (INNER JOIN 3 Tablas)" FontAttributes="Bold" FontSize="16" TextColor="#1B5E20"/>
+            <CollectionView ItemsSource="{Binding BitacoraJoin}" HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ReporteAccesoJoinDto">
+                        <Border Margin="0,3" Padding="8" Stroke="#A5D6A7" StrokeThickness="1" StrokeShape="RoundRectangle 6">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding NombrePersona}" FontAttributes="Bold"/>
+                                <Label Text="{Binding NombreDepartamento, StringFormat='Área: {0}'}" FontSize="12"/>
+                                <Label Text="{Binding FechaHoraFormateada, StringFormat='Hora: {0}'}" FontSize="12" TextColor="Gray"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ControlAccesoCuitlahuac.ViewModels"
+             x:Class="ControlAccesoCuitlahuac.Views.ConfiguracionDbPage"
+             x:DataType="vm:ConfiguracionDbViewModel"
+             Title="Configuración de Base de Datos">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Seleccionar Motor de Base de Datos" FontAttributes="Bold" FontSize="18" TextColor="#0D47A1"/>
+
+            <Picker Title="Motor de BD" SelectedItem="{Binding MotorSeleccionado}">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>SQLite</x:String>
+                        <x:String>SqlServer</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <VerticalStackLayout IsVisible="{Binding EsSqlServer}" Spacing="10">
+                <Border Stroke="#0D47A1" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Parámetros de Microsoft SQL Server" FontAttributes="Bold" FontSize="15"/>
+                        
+                        <Label Text="Servidor / Instancia (ej. localhost, .\SQLEXPRESS):"/>
+                        <Entry Text="{Binding Servidor}" Placeholder="localhost" />
+
+                        <Label Text="Nombre de la Base de Datos:"/>
+                        <Entry Text="{Binding BaseDatos}" Placeholder="BachilleratoCuitlahuacDB" />
+
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <CheckBox IsChecked="{Binding UsarAutenticacionWindows}" />
+                            <Label Text="Autenticación de Windows (Trusted Connection)" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+
+                        <VerticalStackLayout IsVisible="{Binding UsarAutenticacionSql}" Spacing="6">
+                            <Label Text="Usuario SQL Server:"/>
+                            <Entry Text="{Binding UsuarioSql}" Placeholder="sa" />
+                            <Label Text="Contraseña SQL Server:"/>
+                            <Entry Text="{Binding PasswordSql}" IsPassword="True" />
+                        </VerticalStackLayout>
+
+                        <Label Text="Cadena de Conexión Generada (editable):" FontAttributes="Bold" Margin="0,6,0,0"/>
+                        <Editor Text="{Binding CadenaConexion}" HeightRequest="75" AutoSize="TextChanges"/>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <Label Text="{Binding MensajeEstado}" FontAttributes="Italic" TextColor="#1B5E20"/>
+
+            <Button Text="Probar Conexión y Crear BD/Tablas" Command="{Binding ProbarConexionCommand}" BackgroundColor="#0D47A1" TextColor="White"/>
+            <Button Text="Guardar y Usar este Motor" Command="{Binding GuardarYActivarCommand}" BackgroundColor="#1B5E20" TextColor="White"/>
+            <Button Text="Volver" Command="{Binding VolverCommand}" BackgroundColor="#607D8B" TextColor="White"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

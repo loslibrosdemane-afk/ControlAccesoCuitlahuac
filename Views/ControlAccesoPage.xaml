@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ControlAccesoCuitlahuac.Models"
+             xmlns:vm="clr-namespace:ControlAccesoCuitlahuac.ViewModels"
+             x:Class="ControlAccesoCuitlahuac.Views.ControlAccesoPage"
+             x:DataType="vm:ControlAccesoViewModel"
+             Title="Control de Entrada - Bachillerato Cuitláhuac">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="12">
+
+            <!-- Barra superior de estado del motor BD y acceso a configuración SQL Server -->
+            <Border Stroke="#37474F" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="10" BackgroundColor="#ECEFF1">
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                    <Label Grid.Column="0" Text="{Binding MotorActivoTexto}" FontAttributes="Bold" TextColor="#263238" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="Conexión SQL Server / BD" Command="{Binding IrAConfigSqlServerCommand}" BackgroundColor="#37474F" TextColor="White" HeightRequest="36"/>
+                </Grid>
+            </Border>
+            
+            <Border Stroke="#1B5E20" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Registro Rápido de Comunidad" FontAttributes="Bold" FontSize="16" TextColor="#1B5E20"/>
+                    <Entry Placeholder="Nombre completo" Text="{Binding NombreInput}" />
+                    <Entry Placeholder="Matrícula / Clave empleado" Text="{Binding ClaveInput}" />
+                    
+                    <Picker Title="Rol" SelectedItem="{Binding RolSeleccionado}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Alumno</x:String>
+                                <x:String>Docente</x:String>
+                                <x:String>Administrativo</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Entry Placeholder="Semestre (1-6) / Academia / Puesto" Text="{Binding DatoExtraInput}" />
+                    <Button Text="Guardar en Padrón" Command="{Binding RegistrarPersonaCommand}" BackgroundColor="#1B5E20" TextColor="White"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#0D47A1" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding EstadoOperacion}" FontSize="13" FontAttributes="Italic"/>
+                    <ProgressBar Progress="{Binding ProgresoSincronizacion}" ProgressColor="#0D47A1" HeightRequest="10"/>
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="Auditar Turno (Task.Run)" Command="{Binding SincronizarMasivoCommand}" BackgroundColor="#0D47A1" TextColor="White"/>
+                        <Button Text="Cancelar" Command="{Binding CancelarOperacionCommand}" IsEnabled="{Binding EstaOcupado}" BackgroundColor="#B71C1C" TextColor="White"/>
+                        <Button Text="Ver Reportes JOIN" Command="{Binding IrAReportesCommand}" BackgroundColor="#455A64" TextColor="White"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Padrón Activo (Entrada, Editar o Eliminar)" FontAttributes="Bold" FontSize="16"/>
+            <CollectionView ItemsSource="{Binding ComunidadEscolar}" HeightRequest="340">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:PersonaBase">
+                        <Border Margin="0,4" Padding="10" Stroke="LightGray" StrokeThickness="1" StrokeShape="RoundRectangle 6">
+                            <Grid ColumnDefinitions="*, Auto, Auto, Auto" ColumnSpacing="6">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15"/>
+                                    <Label Text="{Binding Rol}" FontSize="12" TextColor="Gray"/>
+                                    <Label Text="{Binding Identificador}" FontSize="12" TextColor="#1B5E20"/>
+                                </VerticalStackLayout>
+                                
+                                <Button Grid.Column="1" Text="Entrada" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ControlAccesoViewModel}}, Path=RegistrarEntradaCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#2E7D32" TextColor="White" HeightRequest="38"/>
+
+                                <Button Grid.Column="2" Text="Editar" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ControlAccesoViewModel}}, Path=IrADetalleCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#F57C00" TextColor="White" HeightRequest="38"/>
+
+                                <Button Grid.Column="3" Text="Eliminar" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ControlAccesoViewModel}}, Path=EliminarDirectoCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#B71C1C" TextColor="White" HeightRequest="38"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
